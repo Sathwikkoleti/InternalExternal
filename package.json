@@ -1,0 +1,40 @@
+{
+  "name": "InternalExternal",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4.2.0",
+    "@sap/cds": "^9",
+    "axios": "^1.13.2",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "ZSALES_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/ZSALES_SRV",
+        "credentials": {
+          "destination": "S4HPremise",
+          "path": "/sap/opu/odata/sap/ZSALES_SRV"
+        },
+        "csrf": true,
+        "csrfInBatch": true,
+        "[production]": {
+          "credentials": {
+            "destination": "S4HPremise",
+            "path": "/sap/opu/odata/sap/ZSALES_SRV"
+          }
+        }
+      }
+    }
+  }
+}
